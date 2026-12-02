@@ -12,6 +12,9 @@
     <color name="kbd_key_pressed">#BD93F9</color>
     <color name="kbd_mod_bg">#21222C</color>
     <color name="kbd_mod_border">#44475A</color>
+    <!-- Lit modifier (Caps/Shift/Ctrl/Alt engaged): Dracula orange. -->
+    <color name="kbd_mod_active">#FFB86C</color>
+    <color name="kbd_mod_active_text">#282A36</color>
     <color name="kbd_separator">#1E1F29</color>
 
     <!-- Harp string anchors: traditional pedal-harp string colors. -->

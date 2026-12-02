@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Modifier key text: dark on the lit (activated) background. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_activated="true" android:color="@color/kbd_mod_active_text" />
+    <item android:color="@color/kbd_key_text" />
+</selector>

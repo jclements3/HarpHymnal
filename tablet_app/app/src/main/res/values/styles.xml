@@ -17,5 +17,6 @@
     <style name="KbdKeyMod" parent="KbdKey">
         <item name="android:textSize">15sp</item>
         <item name="android:background">@drawable/key_mod_bg</item>
+        <item name="android:textColor">@color/kbd_mod_text</item>
     </style>
 </resources>

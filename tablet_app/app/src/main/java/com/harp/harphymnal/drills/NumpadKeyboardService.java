@@ -61,6 +61,7 @@ public class NumpadKeyboardService extends InputMethodService {
         keyboardView.setLayoutParams(lp);
         keyboardView.setMinimumHeight(px);
         wireKeys(keyboardView);
+        updateLabels();     // a re-created view must reflect any engaged modifiers
         return keyboardView;
     }
 
@@ -132,8 +133,8 @@ public class NumpadKeyboardService extends InputMethodService {
             case "PGDN":  sendKey(KeyEvent.KEYCODE_PAGE_DOWN); return;
             case "CAPS":  caps  = !caps;  updateLabels(); return;   // persistent
             case "SHIFT": shift = !shift; updateLabels(); return;   // sticky-once
-            case "CTRL":  ctrl = !ctrl; return;
-            case "ALT":   alt = !alt; return;
+            case "CTRL":  ctrl  = !ctrl;  updateLabels(); return;   // sticky-once
+            case "ALT":   alt   = !alt;   updateLabels(); return;   // sticky-once
             default:
                 String text = tag;
                 if (caps ^ shift) {                  // XOR: caps inverted by shift
@@ -148,6 +149,7 @@ public class NumpadKeyboardService extends InputMethodService {
                     if (kc != 0) {
                         sendKeyWithMods(kc);
                         ctrl = alt = false;
+                        updateLabels();
                         return;
                     }
                 }
@@ -223,6 +225,14 @@ public class NumpadKeyboardService extends InputMethodService {
             Object tag = b.getTag();
             if (!(tag instanceof String)) return;
             String t = (String) tag;
+            // Light up each modifier key while it is engaged (see the
+            // state_activated item in key_mod_bg.xml).
+            switch (t) {
+                case "CAPS":  b.setActivated(caps);  return;
+                case "SHIFT": b.setActivated(shift); return;
+                case "CTRL":  b.setActivated(ctrl);  return;
+                case "ALT":   b.setActivated(alt);   return;
+            }
             if (t.length() == 1) {
                 char c = t.charAt(0);
                 if (Character.isLetter(c)) {
